@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Ecosistema Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="calendar.css">
+  <link rel="stylesheet" href="habits.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<!-- ...existing code... -->
+<body>
+    
+<video autoplay muted loop id="bgVideo">
+  <source src="https://cdn.pixabay.com/video/2019/06/19/24540-343454476_large.mp4" type="video/mp4">
+  Tu navegador no soporta video HTML5.
+</video>
+
+<button id="btnAccion">☰ Menú</button>
+<button id="themeToggle">🌙 Modo oscuro</button>
+
+<nav id="sideMenu">
+  <ul>
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Proyecto</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+</nav>
+
+  <div class="container-grid">
+    <section id="dashboard">
+  <h1>Mi Ecosistema Digital</h1>
+  <div id="clock"></div>
+  <div id="weather">
+    <span id="weather-emoji">⛅</span>
+    <span id="weather-text">Cargando clima...</span>
+  </div>
+  <div id="quote"></div>
+</section>
+
+<section id="todo">
+  <h2>Lista de Tareas</h2>
+  <div class="todo-form">
+    <input type="text" id="taskInput" placeholder="Escribe una tarea...">
+    <button id="todoButton" onclick="addTask()">Agregar</button>
+  </div>
+  <ul id="taskList"></ul>
+</section>
+<!-- Calendario -->
+<section id="calendar">
+  <h2>Calendario</h2>
+  <div id="calendar-controls">
+    <button id="prevMonth">⬅️</button>
+    <span id="monthYear"></span>
+    <button id="nextMonth">➡️</button>
+  </div>
+  <table id="calendarTable">
+    <thead>
+      <tr>
+        <th>Lun</th>
+        <th>Mar</th>
+        <th>Mié</th>
+        <th>Jue</th>
+        <th>Vie</th>
+        <th>Sáb</th>
+        <th>Dom</th>
+      </tr>
+    </thead>
+    <tbody id="calendarBody"></tbody>
+  </table>
+</section>
+
+    <section id="notes">
+      <h2>Notas Rápidas</h2>
+      <textarea id="noteInput" placeholder="Escribe tu nota..."></textarea>
+      <button onclick="saveNote()">Guardar Nota</button>
+      <div id="noteContainer"></div>
+    </section>
+
+    <section id="gallery">
+      <h2>Mi Galería</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="https://imgs.search.brave.com/pFLtapYFD69yKRcPgcw51CsjEgDKkm8xtGVueEtLsKY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9mb25k/b3NtaWwuY28vZm9u/ZG8vMzQwMTIuanBn" alt="Proyecto 1">
+          <p>Proyecto 1 - Descripción breve</p>
+        </div>
+        <div class="card">
+          <img src="https://imgs.search.brave.com/zPCxODDeDFc-xlq9Su-XTjGHtuDfoLGRxMcBxFBR6Ik/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9mb25k/b3NtaWwuY28vZm9u/ZG8vMzQwMTguanBn" alt="Proyecto 2">
+          <p>Proyecto 2 - Descripción breve</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Seguimiento de Hábitos -->
+<section id="habits">
+  <h2>Seguimiento de Hábitos</h2>
+  <div id="habitForm">
+    <input type="text" id="habitInput" placeholder="Nuevo hábito...">
+    <button id="addHabitBtn">➕ Agregar</button>
+  </div>
+  <div id="habitList"></div>
+</section>
+
+
+<section id="music-player">
+  <h2>🎵 Mi Música</h2>
+  <div class="player-container">
+    <div class="player-cover">
+      <img id="cover" src="assets/img/default-cover.jpg" alt="Cover">
+    </div>
+    <div class="player-controls">
+      <h3 id="track-title">Selecciona una canción</h3>
+      <audio id="audio" controls></audio>
+      <div class="buttons">
+        <button id="prevBtn">⏮️</button>
+        <button id="playPauseBtn">▶️</button>
+        <button id="nextBtn">⏭️</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="playlist">
+    <h3>Playlist</h3>
+    <ul>
+      <li data-src="assets/music/song1.mp3" data-cover="assets/img/cover1.jpg">Canción 1</li>
+      <li data-src="assets/music/song2.mp3" data-cover="assets/img/cover2.jpg">Canción 2</li>
+      <li data-src="https://www.youtube.com/embed/5qap5aO4i9A" data-cover="assets/img/youtube.jpg">YouTube - LoFi Beats</li>
+    </ul>
+  </div>
+</section>
+
+
+  </div>
+  <script src="script.js"></script>
+  <input id="mensaje" type="text" placeholder="Escribí algo">
+<button onclick="enviarMensaje()">Enviar</button>
+</body>
+<script>
+async function enviarMensaje() {
+  const input = document.getElementById("mensaje").value;
+  
+  const res = await fetch("http://localhost:3000/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: input }),
+  });
+
+  const data = await res.json();
+  console.log("Respuesta IA:", data.choices[0].message.content);
+}
+</script>
+
+
+
+</html>

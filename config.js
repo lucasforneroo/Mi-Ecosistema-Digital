@@ -1,0 +1,3 @@
+window.APP_CONFIG = {
+  OPENWEATHER_API_KEY: "f0364d2a4e99337487a5b2dd56f5f6f7"
+};
